@@ -1,0 +1,10 @@
+
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+pyspark==4.0.3
+streamlit
+plotly
+openpyxl
