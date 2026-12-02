@@ -8,3 +8,4 @@ data/raw/
 .DS_Store
 models/*.pkl
 models/*.joblib
+data/processed/cleaned_retail_data.csv
