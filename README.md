@@ -1,181 +1,178 @@
-# BigData Insight – Intelligent Retail Analytics & Demand Forecasting
+# BigData Insight – Intelligent Retail Analytics & Demand Forecasting System
 
-An end-to-end retail analytics project that combines **Python, Apache Spark (PySpark), Machine Learning, and Streamlit** to analyze retail transactions, understand customer behavior, segment customers, and forecast future demand.
+An end-to-end Big Data Analytics project that transforms retail transaction data into meaningful business insights using **Python, PySpark, Machine Learning, and Streamlit**.
+
+## Live Dashboard
+
+Explore the deployed application:
+
+**[Open BigData Insight Dashboard](https://bigdatainsights-wbvje54xwbg6kmlkyd6ask.streamlit.app/)**
 
 ## Project Overview
 
-BigData Insight transforms the UCI Online Retail dataset into actionable business insights. It processes transaction data, analyzes product and country performance, groups customers using RFM analysis and K-Means clustering, and predicts daily retail demand using a Random Forest model.
+BigData Insight is an intelligent retail analytics platform designed to analyze large-scale retail transaction data, understand customer purchasing behavior, identify high-performing products, segment customers, and forecast future demand.
 
-## Key Features
+The project uses Apache Spark for distributed data processing, Python for data analysis, machine learning for customer segmentation and demand forecasting, and Streamlit to present the results through an interactive dashboard.
 
-- **Data Preprocessing:** Handles missing values, duplicate records, invalid prices, and transaction cleaning.
-- **Big Data Processing:** Uses PySpark for scalable transaction analysis and aggregations.
-- **Product Analytics:** Identifies products with the highest revenue and sales quantities.
-- **Monthly Sales Analysis:** Examines monthly revenue, quantity, and invoice trends.
-- **Customer Analytics:** Calculates Recency, Frequency, and Monetary (RFM) metrics.
-- **Customer Segmentation:** Applies K-Means clustering to identify customer groups.
-- **Demand Forecasting:** Uses a Random Forest Regressor to forecast daily demand for the next 30 days.
-- **Interactive Dashboard:** Presents insights through a Streamlit dashboard with Plotly visualizations.
+## Objectives
+
+- Process and analyze large-scale retail transaction data.
+- Clean and transform raw retail datasets.
+- Identify top-performing products and sales trends.
+- Analyze customer purchasing patterns using RFM analysis.
+- Segment customers using K-Means clustering.
+- Forecast future product demand using machine learning.
+- Present business insights through an interactive dashboard.
 
 ## Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Programming | Python |
-| Big Data | Apache Spark, PySpark |
-| Data Processing | Pandas, NumPy |
-| Machine Learning | Scikit-learn, K-Means, Random Forest |
-| Visualization | Matplotlib, Seaborn, Plotly |
+| Programming Language | Python |
+| Big Data Processing | Apache PySpark |
+| Data Manipulation | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn, Plotly |
+| Machine Learning | Scikit-learn |
 | Dashboard | Streamlit |
-| Development | VS Code, Jupyter Notebook |
+| Development Environment | VS Code |
 | Version Control | Git, GitHub |
+| Dataset Format | Excel, CSV |
 
 ## Dataset
 
-**UCI Online Retail Dataset**
+**Online Retail Dataset – UCI Machine Learning Repository**
 
-- Source: https://archive.ics.uci.edu/dataset/352/online+retail
-- 541,909 original transaction records
-- 8 columns, including InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, and Country
-- Covers transactions from December 2010 to December 2011
+The project uses the Online Retail dataset, which contains transactional records from a UK-based online retail business.
 
-The original dataset is not included in this repository. Download it from the source above and place the Excel file in `data/raw/`.
+Dataset details:
+- 541,909 original transaction records.
+- 8 original attributes.
+- Transaction period: December 2010 – December 2011.
+- Includes product descriptions, quantities, prices, invoice details, and customer information.
+
+Dataset source:
+
+[UCI Online Retail Dataset](https://archive.ics.uci.edu/dataset/352/online+retail)
 
 ## Project Architecture
+
+```text
+              Online Retail Dataset
+                       |
+                       v
+               Data Preprocessing
+                       |
+                       v
+              Data Cleaning using
+                Python / Pandas
+                       |
+                       v
+             Big Data Processing
+                  PySpark
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+     Product       Customer       Monthly
+     Analysis       RFM           Sales
+          |            |            |
+          |            v            |
+          |       K-Means            |
+          |      Clustering          |
+          |            |             |
+          +------------+-------------+
+                       |
+                       v
+               Demand Forecasting
+               Random Forest Model
+                       |
+                       v
+                Processed Results
+                       |
+                       v
+               Streamlit Dashboard
+                       |
+                       v
+                 Business Insights
+```
+
+## Key Features
+
+### 1. Data Preprocessing and Cleaning
+- Handles missing values.
+- Removes duplicate records.
+- Filters invalid transaction records.
+- Identifies product returns.
+- Calculates transaction revenue.
+- Generates a cleaned dataset for further analysis.
+
+### 2. Big Data Processing with PySpark
+- Uses Apache Spark for processing retail transaction data.
+- Performs distributed data transformations.
+- Aggregates transaction information.
+- Generates analytical datasets for downstream modules.
+
+### 3. Product Analytics
+- Analyzes product-wise revenue.
+- Identifies top-performing products.
+- Compares product quantities and sales.
+- Displays product performance through visualizations.
+
+### 4. Monthly Sales Analysis
+- Analyzes monthly revenue trends.
+- Identifies sales patterns over time.
+- Provides visual insights into retail performance.
+
+### 5. Customer Segmentation
+- Performs RFM analysis using:
+  - Recency
+  - Frequency
+  - Monetary Value
+- Applies K-Means clustering.
+- Groups customers based on purchasing behavior.
+- Generates customer segment summaries.
+
+### 6. Demand Forecasting
+- Uses a Random Forest Regression model.
+- Analyzes historical daily demand.
+- Generates forecasts for the next 30 days.
+- Evaluates predictions using MAE and RMSE.
+
+*Note: The forecasting component is an experimental baseline using the available historical dataset. Its predictions should not be treated as guaranteed future demand.*
+
+### 7. Interactive Dashboard
+The Streamlit dashboard provides the following sections:
+
+- **Overview:** Key business metrics and retail performance.
+- **Product Analytics:** Product-wise revenue and quantity insights.
+- **Monthly Sales:** Monthly sales trends and visualizations.
+- **Customer Segmentation:** Customer groups and RFM insights.
+- **Demand Forecasting:** Historical demand and future predictions.
+
+## Project Structure
 
 ```text
 BigData_Analytics_Project/
 │
 ├── data/
 │   ├── raw/
+│   │   └── Online Retail.xlsx
+│   │
 │   └── processed/
-│
-├── models/
-├── notebooks/
-├── reports/
+│       ├── cleaned_retail_data.csv
+│       ├── product_analysis.csv
+│       ├── monthly_sales.csv
+│       ├── customer_rfm.csv
+│       ├── customer_segments.csv
+│       ├── cluster_summary.csv
+│       ├── daily_demand.csv
+│       ├── demand_forecast.csv
+│       └── demand_evaluation.csv
 │
 ├── src/
-│   ├── app.py
-│   ├── clean_data.py
-│   ├── data_cleaning.py
+│   ├── test_spark.py
 │   ├── inspect_dataset.py
+│   ├── data_cleaning.py
+│   ├── clean_data.py
 │   ├── spark_analysis.py
-│   ├── product_analysis.py
-│   ├── monthly_analysis.py
-│   ├── customer_rfm.py
-│   ├── customer_segmentation.py
-│   ├── visualize_segments.py
-│   ├── demand_forecasting.py
-│   └── test_spark.py
-│
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
-## Analytical Workflow
-
-1. Load and inspect the retail transaction dataset.
-2. Clean the data and prepare the processed dataset.
-3. Use PySpark to perform transaction and revenue analysis.
-4. Analyze product and monthly sales performance.
-5. Calculate customer RFM metrics.
-6. Apply K-Means clustering to segment customers.
-7. Train and evaluate the Random Forest demand forecasting model.
-8. Display results in the Streamlit dashboard.
-
-## Model Evaluation
-
-The current demand forecasting experiment reported:
-
-| Metric | Result |
-|---|---:|
-| Mean Absolute Error (MAE) | 6,547.21 |
-| Root Mean Squared Error (RMSE) | 13,160.41 |
-
-These values are from the current chronological test split. They represent errors in the daily quantity-demand prediction task, not percentage accuracy.
-
-## Dashboard
-
-The Streamlit dashboard includes:
-
-- Overview
-- Product Analytics
-- Monthly Sales
-- Customer Segmentation
-- Demand Forecasting
-
-## Installation and Execution
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/2400031633/BigData_Insights.git
-cd BigData_Insights
-```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-Activate it on Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Add the dataset
-
-Download the UCI Online Retail Excel dataset and place it in:
-
-```text
-data/raw/Online Retail.xlsx
-```
-
-### 5. Run the data processing workflow
-
-Run the relevant scripts from the project root:
-
-```bash
-python src/clean_data.py
-python src/spark_analysis.py
-python src/product_analysis.py
-python src/monthly_analysis.py
-python src/customer_rfm.py
-python src/customer_segmentation.py
-python src/visualize_segments.py
-python src/demand_forecasting.py
-```
-
-### 6. Launch the dashboard
-
-```bash
-streamlit run src/app.py
-```
-
-## Future Enhancements
-
-- Product-level demand forecasting
-- Advanced forecasting models and time-series validation
-- Interactive date, country, and product filters
-- Cloud deployment
-- Automated data pipelines
-
-## Author
-
-**Sri Hasini Seethepalli**
-
-B.Tech – Computer Science and Engineering  
-Specialization: Data Science & Big Data Analytics
-
----
-
-*Built as a hands-on Big Data and Machine Learning project using Python, PySpark, and Streamlit.*
+│   ├
